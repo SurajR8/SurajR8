@@ -34,3 +34,15 @@ jobs:
         with:
           name: note-taking-app
           path: target/*.jar
+          
+      - name: Build Docker image
+        run: docker build -t note-taking-app:latest .
+
+      - name: Save Docker image
+        run: docker save note-taking-app:v1 -o note-taking-app.tar
+
+      - name: Upload Docker image
+        uses: actions/upload-artifact@v6
+        with:
+          name: note-taking-app-docker-image
+          path: note-taking-app.tar
