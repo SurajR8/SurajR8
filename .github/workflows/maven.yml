@@ -36,7 +36,7 @@ jobs:
           path: target/*.jar
           
       - name: Build Docker image
-        run: docker build -t note-taking-app:latest .
+        run: docker build -t note-taking-app:v1 .
 
       - name: Save Docker image
         run: docker save note-taking-app:v1 -o note-taking-app.tar
